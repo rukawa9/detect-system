@@ -1,0 +1,21 @@
+# 开源许可证侵权检测系统 - Python依赖
+
+# LLM API客户端
+openai>=1.0.0
+
+# 环境变量管理
+python-dotenv>=1.0.0
+
+# 命令行接口
+click>=8.0.0
+
+# 可选：如果需要更好的JSON处理
+# jsonschema>=4.0.0
+
+# 可选：如果需要图可视化
+# networkx>=3.0
+# pygraphviz>=1.9
+
+# 可选：如果需要HTML报告
+# jinja2>=3.0
+# weasyprint>=60.0

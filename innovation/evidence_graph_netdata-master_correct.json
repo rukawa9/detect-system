@@ -1,0 +1,94 @@
+{
+  "nodes": [
+    {
+      "id": "infr_0",
+      "type": "infringement",
+      "label": "依赖库未声明许可证",
+      "status": "confirmed",
+      "confidence": 0.7,
+      "severity": "medium"
+    },
+    {
+      "id": "evid_1",
+      "type": "evidence",
+      "label": "未声明许可证",
+      "confidence": 0.7,
+      "value": "{\"has_readme\": true, \"readme_file\": \"README.md\", \""
+    },
+    {
+      "id": "infr_2",
+      "type": "infringement",
+      "label": "未保留版权声明",
+      "status": "insufficient",
+      "confidence": 0.0,
+      "severity": "unknown"
+    },
+    {
+      "id": "infr_3",
+      "type": "infringement",
+      "label": "未提供许可证副本",
+      "status": "insufficient",
+      "confidence": 0.0,
+      "severity": "unknown"
+    },
+    {
+      "id": "infr_4",
+      "type": "infringement",
+      "label": "未保留版权声明",
+      "status": "insufficient",
+      "confidence": 0.0,
+      "severity": "unknown"
+    },
+    {
+      "id": "infr_5",
+      "type": "infringement",
+      "label": "未标注修改内容",
+      "status": "confirmed",
+      "confidence": 0.8000000000000002,
+      "severity": "medium"
+    },
+    {
+      "id": "evid_6",
+      "type": "evidence",
+      "label": "未标注修改",
+      "confidence": 0.8,
+      "value": "{\"total_files\": 8573, \"files_with_copyrights\": 78,"
+    },
+    {
+      "id": "infr_7",
+      "type": "infringement",
+      "label": "衍生作品未使用GPL许可证",
+      "status": "insufficient",
+      "confidence": 0.0,
+      "severity": "unknown"
+    },
+    {
+      "id": "infr_8",
+      "type": "infringement",
+      "label": "二进制分发未提供源代码",
+      "status": "insufficient",
+      "confidence": 0.0,
+      "severity": "unknown"
+    },
+    {
+      "id": "infr_9",
+      "type": "infringement",
+      "label": "未提供许可证副本",
+      "status": "insufficient",
+      "confidence": 0.0,
+      "severity": "unknown"
+    }
+  ],
+  "edges": [
+    {
+      "from": "evid_1",
+      "to": "infr_0",
+      "label": "conf: 0.7"
+    },
+    {
+      "from": "evid_6",
+      "to": "infr_5",
+      "label": "conf: 0.8"
+    }
+  ]
+}

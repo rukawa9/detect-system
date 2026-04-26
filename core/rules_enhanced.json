@@ -1,0 +1,969 @@
+{
+  "GPL-3.0": {
+    "codereusescenarios": [
+      {
+        "scenarioid": "GPLSCENARIO_01",
+        "name": "Dependency Library/Component Reuse",
+        "description": "Incorporating GPL libraries through package managers (e.g., pip, npm, nuget) and linking them (statically or dynamically) as part of the project.",
+        "infringement_pairs": [
+          {
+            "infringement": {
+              "infringementid": "GPLINFRINGEMENT_01",
+              "name": "Failure to Open Source under Equivalent License",
+              "description": "Core infringement. Reusing GPL code without open-sourcing the entire project under GPLv3, or attempting to add extra restrictions (e.g., commercial closed-source, patent fees).",
+              "threshold": 0.7,
+              "combination_rule": "WEIGHTED_SUM",
+              "evidences": [
+                {
+                  "evidenceid": "GPLEVIDENCE_01",
+                  "name": "Project License Declaration Mismatch",
+                  "tool": "check_license_file",
+                  "expected_result": "license_is_not_gpl",
+                  "confidence": 0.95,
+                  "weight": 0.6,
+                  "required": true,
+                  "check_method": "Check the LICENSE file in the project root or GitHub metadata to confirm if it is declared as 'GPL-3.0'. If declared as MIT, Apache, or a proprietary license, it constitutes evidence.",
+                  "tool_hint": "Check the license badge on the GitHub repository homepage; run 'cat LICENSE'."
+                },
+                {
+                  "evidenceid": "GPLEVIDENCE_01B",
+                  "name": "Used GPL Dependency Libraries",
+                  "tool": "check_dependencies",
+                  "expected_result": "found_gpl_dependency",
+                  "confidence": 0.85,
+                  "weight": 0.4,
+                  "required": true,
+                  "check_method": "Check dependency files (requirements.txt, package.json, etc.) for GPL-licensed libraries.",
+                  "tool_hint": "Parse dependency files and check each dependency's license."
+                }
+              ]
+            }
+          },
+          {
+            "infringement": {
+              "infringementid": "GPLINFRINGEMENT_07",
+              "name": "Imposing Further Restrictions (EULA/Contract Conflict)",
+              "description": "Adding restrictions in the EULA or distribution terms such as prohibition of sublicensing, prohibition of redistribution, charged patent licenses, or prohibition of reverse engineering, which constitute 'further restrictions' under GPLv3.",
+              "threshold": 0.8,
+              "combination_rule": "WEIGHTED_SUM",
+              "evidences": [
+                {
+                  "evidenceid": "GPLEVIDENCE_07",
+                  "name": "EULA Conflicting Clauses",
+                  "tool": "check_eula",
+                  "expected_result": "found_restrictive_clauses",
+                  "confidence": 0.85,
+                  "weight": 1.0,
+                  "required": true,
+                  "check_method": "Review the EULA/Terms of Service and search for clauses that restrict redistribution, charge patent fees, or prohibit reverse engineering.",
+                  "tool_hint": "Search keywords: redistribute, sublicense, patent fee, reverse engineer, DRM."
+                }
+              ]
+            }
+          },
+          {
+            "infringement": {
+              "infringementid": "GPLINFRINGEMENT_08",
+              "name": "Interactive Interface Fails to Display Legal Notices",
+              "description": "If the program has an interactive interface, failure to display copyright notices and warranty disclaimers in a prominent position.",
+              "threshold": 0.6,
+              "combination_rule": "WEIGHTED_SUM",
+              "evidences": [
+                {
+                  "evidenceid": "GPLEVIDENCE_08",
+                  "name": "Missing Runtime Legal Notices",
+                  "tool": "check_ui_notices",
+                  "expected_result": "missing_legal_notices",
+                  "confidence": 0.70,
+                  "weight": 1.0,
+                  "required": false,
+                  "check_method": "Run the program's interactive interface and check if the 'About/Help' section or startup screen displays copyright and warranty disclaimers.",
+                  "tool_hint": "Take screenshots of the interface; compare whether the UI module in the source code contains the corresponding text."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "scenarioid": "GPLSCENARIO_02",
+        "name": "Source Code Fragment/Algorithm Reuse",
+        "description": "Directly copying, pasting, or modifying source code files, functions, or algorithms from a GPL project into one's own project.",
+        "infringement_pairs": [
+          {
+            "infringement": {
+              "infringementid": "GPLINFRINGEMENT_01",
+              "name": "Failure to Open Source under Equivalent License",
+              "description": "Core infringement. Reusing GPL code without open-sourcing the entire project under GPLv3, or attempting to add extra restrictions.",
+              "threshold": 0.7,
+              "combination_rule": "AND",
+              "evidences": [
+                {
+                  "evidenceid": "GPLEVIDENCE_01",
+                  "name": "Project License Declaration Mismatch",
+                  "tool": "check_license_file",
+                  "expected_result": "license_is_not_gpl",
+                  "confidence": 0.95,
+                  "weight": 1.0,
+                  "required": true,
+                  "check_method": "Check the LICENSE file or metadata in the project root; if it is not GPLv3, it constitutes evidence.",
+                  "tool_hint": "Check the GitHub license badge; run 'cat LICENSE'."
+                }
+              ]
+            }
+          },
+          {
+            "infringement": {
+              "infringementid": "GPLINFRINGEMENT_03",
+              "name": "Missing or Altered Copyright/License Notices",
+              "description": "Deleting or replacing copyright author information, license declarations, or disclaimers from the original GPL code.",
+              "threshold": 0.6,
+              "combination_rule": "WEIGHTED_SUM",
+              "evidences": [
+                {
+                  "evidenceid": "GPLEVIDENCE_03",
+                  "name": "Missing Source File Header Declaration",
+                  "tool": "check_source_file_headers",
+                  "expected_result": "missing_copyright_license",
+                  "confidence": 0.70,
+                  "weight": 1.0,
+                  "required": true,
+                  "check_method": "Spot-check the headers of reused source files to see if original copyright and license comments are preserved.",
+                  "tool_hint": "Use grep/cmp on header comments; compare with upstream files."
+                }
+              ]
+            }
+          },
+          {
+            "infringement": {
+              "infringementid": "GPLINFRINGEMENT_04",
+              "name": "Failure to Mark Modifications",
+              "description": "Modifying GPL source code without prominently marking the changes, dates, and authors in the files or documentation.",
+              "threshold": 0.6,
+              "combination_rule": "WEIGHTED_SUM",
+              "evidences": [
+                {
+                  "evidenceid": "GPLEVIDENCE_04",
+                  "name": "Incomplete or Missing Git History",
+                  "tool": "check_git_history",
+                  "expected_result": "missing_modification_markers",
+                  "confidence": 0.65,
+                  "weight": 1.0,
+                  "required": false,
+                  "check_method": "The project provides only a source code snapshot without history; or modified files lack 'Modified-by' annotations.",
+                  "tool_hint": "Run 'git log'; inspect file header comments."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "scenarioid": "GPLSCENARIO_03",
+        "name": "Binary Aggregate Distribution",
+        "description": "Packaging GPL-licensed binary executables (e.g., .exe, .so) with one's own project, where both operate as independent programs communicating via IPC.",
+        "note": "This is considered an 'Aggregate'; obligations are lighter but still require providing source code and licenses for the GPL components.",
+        "infringement_pairs": [
+          {
+            "infringement": {
+              "infringementid": "GPLINFRINGEMENT_02",
+              "name": "Failure to Provide Corresponding Source Code",
+              "description": "Distributing a binary aggregate containing GPL components without providing a way to obtain the complete, buildable source code for those GPL components.",
+              "threshold": 0.7,
+              "combination_rule": "AND",
+              "evidences": [
+                {
+                  "evidenceid": "GPLEVIDENCE_02",
+                  "name": "Source Code Inaccessible",
+                  "tool": "check_git_info",
+                  "expected_result": "no_public_source_repo",
+                  "confidence": 0.75,
+                  "weight": 1.0,
+                  "required": true,
+                  "check_method": "Check if the distribution package and official website only provide binaries without the GPL component's source code or access method.",
+                  "tool_hint": "Check 'Download' and 'Source Code' links."
+                },
+                {
+                  "evidenceid": "GPLEVIDENCE_02B",
+                  "name": "Binary Aggregate Contains GPL Components",
+                  "tool": "check_binary_files",
+                  "expected_result": "found_gpl_binaries",
+                  "confidence": 0.80,
+                  "weight": 1.0,
+                  "required": true,
+                  "check_method": "Analyze binary files in the distribution to identify GPL-licensed components.",
+                  "tool_hint": "Use tools like 'strings', 'ldd', or binary analysis tools."
+                }
+              ]
+            }
+          },
+          {
+            "infringement": {
+              "infringementid": "GPLINFRINGEMENT_05",
+              "name": "Incomplete Corresponding Source Code (Aggregate Scenario)",
+              "description": "Providing only partial source or lacking build/installation scripts, making it impossible to reproduce the GPL components in the aggregate package from source.",
+              "threshold": 0.6,
+              "combination_rule": "WEIGHTED_SUM",
+              "evidences": [
+                {
+                  "evidenceid": "GPLEVIDENCE_05",
+                  "name": "Non-reproducible Build/Missing Scripts",
+                  "tool": "check_build_files",
+                  "expected_result": "missing_build_scripts",
+                  "confidence": 0.75,
+                  "weight": 1.0,
+                  "required": true,
+                  "check_method": "Attempt to independently rebuild the GPL components in the aggregate; missing scripts/patches constitute evidence.",
+                  "tool_hint": "Check README/BUILD instructions and CI scripts."
+                }
+              ]
+            }
+          },
+          {
+            "infringement": {
+              "infringementid": "GPLINFRINGEMENT_03",
+              "name": "Missing or Altered Copyright/License Notices",
+              "description": "The aggregate package fails to include copyright and license declarations for the GPL components, or they have been removed/altered.",
+              "threshold": 0.6,
+              "combination_rule": "WEIGHTED_SUM",
+              "evidences": [
+                {
+                  "evidenceid": "GPLEVIDENCE_03",
+                  "name": "Missing Accompanying Documentation/License Files",
+                  "tool": "check_license_files_in_package",
+                  "expected_result": "missing_gpl_license_copy",
+                  "confidence": 0.70,
+                  "weight": 1.0,
+                  "required": true,
+                  "check_method": "Check if the package includes GPL license text and NOTICE files; spot-check file headers for preserved declarations.",
+                  "tool_hint": "Search for LICENSE/NOTICE/Copyright instructions within the package."
+                }
+              ]
+            }
+          },
+          {
+            "infringement": {
+              "infringementid": "GPLINFRINGEMENT_06",
+              "name": "Failure to Provide Installation Information (User Products)",
+              "description": "Distributing GPLv3 components in consumer 'User Products' without providing 'Installation Information' (e.g., signing keys, install scripts) necessary to run modified versions.",
+              "threshold": 0.8,
+              "combination_rule": "WEIGHTED_SUM",
+              "evidences": [
+                {
+                  "evidenceid": "GPLEVIDENCE_06",
+                  "name": "User Product Restrictions Preventing Installation",
+                  "tool": "check_installation_info",
+                  "expected_result": "missing_installation_info",
+                  "confidence": 0.75,
+                  "weight": 1.0,
+                  "required": true,
+                  "check_method": "Check if the device uses signature verification/Secure Boot and fails to provide information required for replacement.",
+                  "tool_hint": "Verify if a self-compiled modified version can be installed on the device; check documentation for installation info."
+                }
+              ]
+            }
+          },
+          {
+            "infringement": {
+              "infringementid": "GPLINFRINGEMENT_10",
+              "name": "Forced DRM/Technical Measures Creating 'Further Restrictions'",
+              "description": "Applying DRM or technical measures to distributed GPL components that prevent recipients from exercising freedoms granted by the GPL (e.g., copying/modifying/running).",
+              "threshold": 0.8,
+              "combination_rule": "WEIGHTED_SUM",
+              "evidences": [
+                {
+                  "evidenceid": "GPLEVIDENCE_10",
+                  "name": "Technical Measures Blocking Freedom",
+                  "tool": "check_drm_measures",
+                  "expected_result": "found_restrictive_drm",
+                  "confidence": 0.80,
+                  "weight": 1.0,
+                  "required": true,
+                  "check_method": "Identify if encryption/DRM policies prevent running modified versions or accessing source code.",
+                  "tool_hint": "Check for runtime signature checks/integrity verification code; review device policy documents."
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "LGPL-2.1/LGPL-3.0": {
+    "codereusescenarios": [
+      {
+        "scenarioid": "LGPLSCENARIO_01",
+        "name": "Dynamic Link Library Reuse",
+        "description": "The project uses the LGPL library via dynamic linking (e.g., calling .dll, .so). The main program and the library are separate files.",
+        "infringement_pairs": [
+          {
+            "infringement": {
+              "infringementid": "LGPLINFRINGEMENT_02",
+              "name": "Modified LGPL Library Not Open Sourced",
+              "description": "The LGPL library itself was modified and distributed, but the modified library source code was not made public under the LGPL.",
+              "threshold": 0.7,
+              "combination_rule": "WEIGHTED_SUM",
+              "evidences": [
+                {
+                  "evidenceid": "LGPLEVIDENCE_02",
+                  "name": "Library Modified Without Source Release",
+                  "tool": "check_library_modifications",
+                  "expected_result": "modified_without_source",
+                  "confidence": 0.85,
+                  "weight": 1.0,
+                  "required": true,
+                  "check_method": "Compare the official LGPL library with the version used in the project to confirm modifications, then check if corresponding source was released.",
+                  "tool_hint": "Use 'diff -rq originallib/ modified_lib/' to compare folders."
+                }
+              ]
+            }
+          },
+          {
+            "infringement": {
+              "infringementid": "LGPLINFRINGEMENT_03",
+              "name": "Missing Necessary Declarations and License Files",
+              "description": "The distributed software does not include the full LGPL license text, or fails to declare the use of the LGPL library in documentation/the 'About' page.",
+              "threshold": 0.6,
+              "combination_rule": "WEIGHTED_SUM",
+              "evidences": [
+                {
+                  "evidenceid": "LGPLEVIDENCE_03",
+                  "name": "Missing Declaration in 'About' Page or Documentation",
+                  "tool": "check_documentation",
+                  "expected_result": "missing_library_declaration",
+                  "confidence": 0.70,
+                  "weight": 1.0,
+                  "required": false,
+                  "check_method": "Check the UI 'About/Help' section and accompanying docs (README, NOTICE) for clear attribution of the LGPL library and its license.",
+                  "tool_hint": "Search for text files containing the LGPL library name in the installation directory."
+                }
+              ]
+            }
+          },
+          {
+            "infringement": {
+              "infringementid": "LGPLINFRINGEMENT_04",
+              "name": "Imposing Reverse Engineering Restrictions",
+              "description": "Prohibiting reverse engineering in the EULA for the purpose of debugging modifications to the LGPL library.",
+              "threshold": 0.8,
+              "combination_rule": "WEIGHTED_SUM",
+              "evidences": [
+                {
+                  "evidenceid": "LGPLEVIDENCE_04",
+                  "name": "EULA Conflicting Clauses",
+                  "tool": "check_eula",
+                  "expected_result": "found_restrictive_clauses",
+                  "confidence": 0.85,
+                  "weight": 1.0,
+                  "required": true,
+                  "check_method": "Read the EULA for clauses restricting 'reverse engineering', 'decompilation', or 'modification'.",
+                  "tool_hint": "Search EULA text for keywords: reverse engineer, decompile, disassemble, modify."
+                }
+              ]
+            }
+          },
+          {
+            "infringement": {
+              "infringementid": "LGPLINFRINGEMENT_06",
+              "name": "Technical Measures Blocking Library Replacement",
+              "description": "Dynamic linking used, but technical means like hash checks, signature verification, or process whitelisting are used to prevent users from replacing the LGPL library.",
+              "threshold": 0.8,
+              "combination_rule": "WEIGHTED_SUM",
+              "evidences": [
+                {
+                  "evidenceid": "LGPLEVIDENCE_06",
+                  "name": "Technical Evidence of Replacement Failure",
+                  "tool": "check_library_replacement",
+                  "expected_result": "replacement_blocked",
+                  "confidence": 0.80,
+                  "weight": 1.0,
+                  "required": true,
+                  "check_method": "Attempt to replace the dynamic library and observe if the program refuses to load; inspect verification code in the loading process.",
+                  "tool_hint": "Use strace/ProcMon to monitor the loading process; search code for signature/hash verification logic."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "scenarioid": "LGPLSCENARIO_02",
+        "name": "Static Link Library Reuse",
+        "description": "The LGPL library code is compiled directly into the main program's executable, forming a single file. This is the highest compliance risk scenario.",
+        "infringement_pairs": [
+          {
+            "infringement": {
+              "infringementid": "LGPLINFRINGEMENT_01",
+              "name": "Failure to Safeguard User 'Library Replacement Rights'",
+              "description": "Statically linking an LGPL library without providing the main program's object files (.o/.obj) or source code, preventing users from relinking with a new version of the LGPL library.",
+              "threshold": 0.7,
+              "combination_rule": "WEIGHTED_SUM",
+              "evidences": [
+                {
+                  "evidenceid": "LGPLEVIDENCE_01",
+                  "name": "Static Linking Without Relinking Materials",
+                  "tool": "check_linking_type",
+                  "expected_result": "static_link_without_objects",
+                  "confidence": 0.85,
+                  "weight": 1.0,
+                  "required": true,
+                  "check_method": "Analyze build scripts and release packages to confirm static linking and the absence of object files or main program source.",
+                  "tool_hint": "Use ldd/otool to check dependencies; search build scripts for flags like -static or /MT."
+                }
+              ]
+            }
+          },
+          {
+            "infringement": {
+              "infringementid": "LGPLINFRINGEMENT_02",
+              "name": "Modified LGPL Library Not Open Sourced",
+              "description": "Modifications were made to the library, but the modified source code was not disclosed.",
+              "threshold": 0.7,
+              "combination_rule": "WEIGHTED_SUM",
+              "evidences": [
+                {
+                  "evidenceid": "LGPLEVIDENCE_02",
+                  "name": "Library Modified Without Source Release",
+                  "tool": "check_library_modifications",
+                  "expected_result": "modified_without_source",
+                  "confidence": 0.85,
+                  "weight": 1.0,
+                  "required": true,
+                  "check_method": "Compare the official library with the project version to confirm modifications without source disclosure.",
+                  "tool_hint": "run 'diff -rq originallib/ modified_lib/'."
+                }
+              ]
+            }
+          },
+          {
+            "infringement": {
+              "infringementid": "LGPLINFRINGEMENT_03",
+              "name": "Missing Necessary Declarations and License Files",
+              "description": "Distribution lacks the full LGPL text or fails to declare LGPL library use in docs/UI.",
+              "threshold": 0.6,
+              "combination_rule": "WEIGHTED_SUM",
+              "evidences": [
+                {
+                  "evidenceid": "LGPLEVIDENCE_03",
+                  "name": "Missing Declaration in 'About' Page or Documentation",
+                  "tool": "check_documentation",
+                  "expected_result": "missing_library_declaration",
+                  "confidence": 0.70,
+                  "weight": 0.5,
+                  "required": false,
+                  "check_method": "Verify third-party license info in README/NOTICE/UI 'About' page.",
+                  "tool_hint": "Search for LGPL library names in the installation directory."
+                }
+              ]
+            }
+          },
+          {
+            "infringement": {
+              "infringementid": "LGPLINFRINGEMENT_04",
+              "name": "Imposing Reverse Engineering Restrictions",
+              "description": "EULA prohibits reverse engineering for debugging library modifications.",
+              "threshold": 0.8,
+              "combination_rule": "WEIGHTED_SUM",
+              "evidences": [
+                {
+                  "evidenceid": "LGPLEVIDENCE_04",
+                  "name": "EULA Conflicting Clauses",
+                  "tool": "check_eula",
+                  "expected_result": "found_restrictive_clauses",
+                  "confidence": 0.85,
+                  "weight": 1.0,
+                  "required": true,
+                  "check_method": "Search for restrictive clauses in the EULA.",
+                  "tool_hint": "Keywords: reverse engineer, decompile, disassemble, modify."
+                }
+              ]
+            }
+          },
+          {
+            "infringement": {
+              "infringementid": "LGPLINFRINGEMENT_07",
+              "name": "Failure to Provide Relinking Interfaces and Instructions",
+              "description": "Static linking used but without providing clear headers, ABI/interface descriptions, or relinking workflow docs, effectively obstructing user relinking.",
+              "threshold": 0.7,
+              "combination_rule": "WEIGHTED_SUM",
+              "evidences": [
+                {
+                  "evidenceid": "LGPLEVIDENCE_07",
+                  "name": "Missing Interface/Documentation",
+                  "tool": "check_relinking_materials",
+                  "expected_result": "missing_relinking_info",
+                  "confidence": 0.75,
+                  "weight": 1.0,
+                  "required": true,
+                  "check_method": "Check for the presence of header files and relinking instructions; verify if relinking can be completed with provided materials.",
+                  "tool_hint": "Check the include/ directory and the relinking section of the README."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "scenarioid": "LGPLSCENARIO_03",
+        "name": "Modifying the LGPL Library Itself",
+        "description": "Modifying, optimizing, or fixing the source code of an LGPL library for use in one's project.",
+        "infringement_pairs": [
+          {
+            "infringement": {
+              "infringementid": "LGPLINFRINGEMENT_02",
+              "name": "Modified LGPL Library Not Open Sourced",
+              "description": "Distributing a modified library without open-sourcing its code under the LGPL.",
+              "threshold": 0.7,
+              "combination_rule": "WEIGHTED_SUM",
+              "evidences": [
+                {
+                  "evidenceid": "LGPLEVIDENCE_02",
+                  "name": "Library Modified Without Source Release",
+                  "tool": "check_library_modifications",
+                  "expected_result": "modified_without_source",
+                  "confidence": 0.85,
+                  "weight": 1.0,
+                  "required": true,
+                  "check_method": "Confirm modifications exist and check if corresponding source was published.",
+                  "tool_hint": "diff -rq originallib/ modified_lib/."
+                }
+              ]
+            }
+          },
+          {
+            "infringement": {
+              "infringementid": "LGPLINFRINGEMENT_03",
+              "name": "Missing Necessary Declarations and License Files",
+              "description": "Distribution lacks the full LGPL text or fails to declare usage in docs/pages.",
+              "threshold": 0.6,
+              "combination_rule": "WEIGHTED_SUM",
+              "evidences": [
+                {
+                  "evidenceid": "LGPLEVIDENCE_03",
+                  "name": "Missing Declaration in 'About' Page or Documentation",
+                  "tool": "check_documentation",
+                  "expected_result": "missing_library_declaration",
+                  "confidence": 0.70,
+                  "weight": 0.5,
+                  "required": false,
+                  "check_method": "Check third-party license lists and the UI 'About' page.",
+                  "tool_hint": "Search for LGPL library names in the installation directory."
+                }
+              ]
+            }
+          },
+          {
+            "infringement": {
+              "infringementid": "LGPLINFRINGEMENT_08",
+              "name": "Failure to Mark Library Modifications",
+              "description": "Modifying LGPL source files without marking changes and dates in the file headers or CHANGELOG.",
+              "threshold": 0.6,
+              "combination_rule": "WEIGHTED_SUM",
+              "evidences": [
+                {
+                  "evidenceid": "LGPLEVIDENCE_08",
+                  "name": "Missing Change Records",
+                  "tool": "check_modification_markers",
+                  "expected_result": "missing_modification_markers",
+                  "confidence": 0.65,
+                  "weight": 1.0,
+                  "required": false,
+                  "check_method": "Check file header comments and CHANGELOG; compare against upstream versions.",
+                  "tool_hint": "Run 'git log -- path/to/lib'; check RELEASE NOTES."
+                }
+              ]
+            }
+          },
+          {
+            "infringement": {
+              "infringementid": "LGPLINFRINGEMENT_05",
+              "name": "Violation of Anti-Tivoization Clause (LGPLv3 only)",
+              "description": "Using LGPLv3 libraries in consumer hardware without providing necessary 'Installation Information' (signing keys, scripts) to allow modified versions to run.",
+              "threshold": 0.8,
+              "combination_rule": "WEIGHTED_SUM",
+              "evidences": [
+                {
+                  "evidenceid": "LGPLEVIDENCE_05",
+                  "name": "Missing User Product Installation Information",
+                  "tool": "check_installation_info",
+                  "expected_result": "missing_installation_info",
+                  "confidence": 0.80,
+                  "weight": 1.0,
+                  "required": true,
+                  "check_method": "Check if the device allows library replacement and provides signature/installation documentation.",
+                  "tool_hint": "Verify if modified versions are installable; review user manuals/developer docs."
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "Apache-2.0": {
+    "codereusescenarios": [
+      {
+        "scenarioid": "APACHESCENARIO_01",
+        "name": "Use as a Dependency Library",
+        "description": "Incorporating an Apache-2.0 library into any type of project (open or closed source).",
+        "infringement_pairs": [
+          {
+            "infringement": {
+              "infringementid": "APACHEINFRINGEMENT_02",
+              "name": "Failure to Accompany License Copy",
+              "description": "Distributing software without including a copy of the Apache-2.0 license text.",
+              "threshold": 0.7,
+              "combination_rule": "WEIGHTED_SUM",
+              "evidences": [
+                {
+                  "evidenceid": "APACHEEVIDENCE_02",
+                  "name": "Missing LICENSE/NOTICE File in Release Package",
+                  "tool": "check_license_files_in_package",
+                  "expected_result": "missing_license_copy",
+                  "confidence": 0.85,
+                  "weight": 1.0,
+                  "required": true,
+                  "check_method": "Check the project's release archive or installation directory to confirm if a file named LICENSE exists in the root. If the original project had a NOTICE file, check for its existence as well.",
+                  "tool_hint": "run 'find . -name \"LICENSE\"'; 'find . -name \"NOTICE\"'."
+                }
+              ]
+            }
+          },
+          {
+            "infringement": {
+              "infringementid": "APACHEINFRINGEMENT_04",
+              "name": "Failure to Include NOTICE File",
+              "description": "If the original project includes a NOTICE file, failure to include its contents when distributing derivative works.",
+              "threshold": 0.6,
+              "combination_rule": "WEIGHTED_SUM",
+              "evidences": [
+                {
+                  "evidenceid": "APACHEEVIDENCE_04",
+                  "name": "Attribution Info Not Displayed in 'About' Page",
+                  "tool": "check_ui_notices",
+                  "expected_result": "missing_attribution",
+                  "confidence": 0.70,
+                  "weight": 1.0,
+                  "required": false,
+                  "check_method": "If the project has a UI, check the 'About' or 'Third-Party Licenses' page to confirm if attribution information from the NOTICE file is displayed.",
+                  "tool_hint": "Take a screenshot of the software's 'About' page as evidence."
+                }
+              ]
+            }
+          },
+          {
+            "infringement": {
+              "infringementid": "APACHEINFRINGEMENT_05",
+              "name": "Improper Use of Trademarks",
+              "description": "Unauthorized use of the original project's name, logo, or trademarks to endorse or market derivative products.",
+              "threshold": 0.8,
+              "combination_rule": "WEIGHTED_SUM",
+              "evidences": [
+                {
+                  "evidenceid": "APACHEEVIDENCE_05",
+                  "name": "Trademark Misuse in Marketing Materials/README",
+                  "tool": "check_trademark_usage",
+                  "expected_result": "trademark_misuse",
+                  "confidence": 0.75,
+                  "weight": 1.0,
+                  "required": true,
+                  "check_method": "Check README, official website, and promotional materials for use of the project's trademarks that implies endorsement or partnership.",
+                  "tool_hint": "Compare with trademark usage guidelines; capture screenshots of pages/posters."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "scenarioid": "APACHESCENARIO_02",
+        "name": "Modifying Source Files",
+        "description": "Directly modifying source files of an Apache-2.0 project to meet specific needs.",
+        "infringement_pairs": [
+          {
+            "infringement": {
+              "infringementid": "APACHEINFRINGEMENT_01",
+              "name": "Failure to Retain Copyright, Patent, Trademark, and Attribution Notices",
+              "description": "Removing original copyright notices or other legal notices in the distributed code.",
+              "threshold": 0.7,
+              "combination_rule": "WEIGHTED_SUM",
+              "evidences": [
+                {
+                  "evidenceid": "APACHEEVIDENCE_01",
+                  "name": "Missing Source File Header Copyright Declaration",
+                  "tool": "check_source_file_headers",
+                  "expected_result": "missing_copyright",
+                  "confidence": 0.75,
+                  "weight": 1.0,
+                  "required": true,
+                  "check_method": "Spot-check if 'Copyright' comments in the headers of source files reused from the Apache-2.0 project have been deleted or modified.",
+                  "tool_hint": "Compare with upstream file header comments."
+                }
+              ]
+            }
+          },
+          {
+            "infringement": {
+              "infringementid": "APACHEINFRINGEMENT_03",
+              "name": "Failure to State Modifications",
+              "description": "Modifying source files without adding prominent notices within the files stating they have been changed.",
+              "threshold": 0.6,
+              "combination_rule": "WEIGHTED_SUM",
+              "evidences": [
+                {
+                  "evidenceid": "APACHEEVIDENCE_03",
+                  "name": "Git Diff Shows Modification but No Statement",
+                  "tool": "check_modification_markers",
+                  "expected_result": "missing_modification_markers",
+                  "confidence": 0.70,
+                  "weight": 1.0,
+                  "required": false,
+                  "check_method": "Compare the difference between the original and modified files; look for 'Modified by' statements inside the modified file.",
+                  "tool_hint": "git diff <originalcommit> <modifiedcommit> -- path/to/file."
+                }
+              ]
+            }
+          },
+          {
+            "infringement": {
+              "infringementid": "APACHEINFRINGEMENT_02",
+              "name": "Failure to Accompany License Copy",
+              "description": "Distributing software without the Apache-2.0 license text.",
+              "threshold": 0.7,
+              "combination_rule": "WEIGHTED_SUM",
+              "evidences": [
+                {
+                  "evidenceid": "APACHEEVIDENCE_02",
+                  "name": "Missing LICENSE/NOTICE File in Release Package",
+                  "tool": "check_license_files_in_package",
+                  "expected_result": "missing_license_copy",
+                  "confidence": 0.85,
+                  "weight": 1.0,
+                  "required": true,
+                  "check_method": "Check the release archive or installation directory for LICENSE and (if applicable) NOTICE.",
+                  "tool_hint": "find . -name 'LICENSE'; find . -name 'NOTICE'."
+                }
+              ]
+            }
+          },
+          {
+            "infringement": {
+              "infringementid": "APACHEINFRINGEMENT_04",
+              "name": "Failure to Include NOTICE File",
+              "description": "Original project contains NOTICE but it was not passed on compliantly during distribution.",
+              "threshold": 0.6,
+              "combination_rule": "WEIGHTED_SUM",
+              "evidences": [
+                {
+                  "evidenceid": "APACHEEVIDENCE_04",
+                  "name": "Attribution Info Not Displayed in 'About' Page",
+                  "tool": "check_ui_notices",
+                  "expected_result": "missing_attribution",
+                  "confidence": 0.70,
+                  "weight": 1.0,
+                  "required": false,
+                  "check_method": "Check if the UI 'About/Third-Party License' page displays attribution info from NOTICE.",
+                  "tool_hint": "Screenshot UI page; check accompanying NOTICE copy."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "scenarioid": "APACHESCENARIO_03",
+        "name": "Copying and Distribution",
+        "description": "Including the entire Apache-2.0 project or parts of its code within one's own product for distribution.",
+        "infringement_pairs": [
+          {
+            "infringement": {
+              "infringementid": "APACHEINFRINGEMENT_01",
+              "name": "Failure to Retain Copyright, Patent, Trademark, and Attribution Notices",
+              "description": "Required legal notices were removed during the copying/distribution process.",
+              "threshold": 0.7,
+              "combination_rule": "WEIGHTED_SUM",
+              "evidences": [
+                {
+                  "evidenceid": "APACHEEVIDENCE_01",
+                  "name": "Missing Source File Header Copyright Declaration",
+                  "tool": "check_source_file_headers",
+                  "expected_result": "missing_copyright",
+                  "confidence": 0.75,
+                  "weight": 1.0,
+                  "required": true,
+                  "check_method": "Spot-check headers of distributed source code/packages for retained copyright comments.",
+                  "tool_hint": "Compare original and distributed file headers."
+                }
+              ]
+            }
+          },
+          {
+            "infringement": {
+              "infringementid": "APACHEINFRINGEMENT_02",
+              "name": "Failure to Accompany License Copy",
+              "description": "Distributing without the Apache-2.0 license text.",
+              "threshold": 0.7,
+              "combination_rule": "WEIGHTED_SUM",
+              "evidences": [
+                {
+                  "evidenceid": "APACHEEVIDENCE_02",
+                  "name": "Missing LICENSE/NOTICE File in Release Package",
+                  "tool": "check_license_files_in_package",
+                  "expected_result": "missing_license_copy",
+                  "confidence": 0.85,
+                  "weight": 1.0,
+                  "required": true,
+                  "check_method": "Check if the release archive or installation directory includes LICENSE; if upstream has NOTICE, it should be included too.",
+                  "tool_hint": "find . -name 'LICENSE'; find . -name 'NOTICE'."
+                }
+              ]
+            }
+          },
+          {
+            "infringement": {
+              "infringementid": "APACHEINFRINGEMENT_04",
+              "name": "Failure to Include NOTICE File",
+              "description": "Original project contains NOTICE but it was not passed on compliantly.",
+              "threshold": 0.6,
+              "combination_rule": "WEIGHTED_SUM",
+              "evidences": [
+                {
+                  "evidenceid": "APACHEEVIDENCE_04",
+                  "name": "Attribution Info Not Displayed in 'About' Page",
+                  "tool": "check_ui_notices",
+                  "expected_result": "missing_attribution",
+                  "confidence": 0.70,
+                  "weight": 1.0,
+                  "required": false,
+                  "check_method": "Check UI 'About' pages for NOTICE attribution info.",
+                  "tool_hint": "Screenshot UI; check NOTICE copy."
+                }
+              ]
+            }
+          },
+          {
+            "infringement": {
+              "infringementid": "APACHEINFRINGEMENT_06",
+              "name": "Trademark Misuse/Implied Endorsement",
+              "description": "Misleading use of the original project name/logo in distribution descriptions or marketing, implying official endorsement.",
+              "threshold": 0.8,
+              "combination_rule": "WEIGHTED_SUM",
+              "evidences": [
+                {
+                  "evidenceid": "APACHEEVIDENCE_06",
+                  "name": "Copy or Graphics Implying Endorsement",
+                  "tool": "check_trademark_usage",
+                  "expected_result": "trademark_misuse",
+                  "confidence": 0.75,
+                  "weight": 1.0,
+                  "required": true,
+                  "check_method": "Review marketing copy and logos for implied official approval or partnership.",
+                  "tool_hint": "Compare with official brand guidelines; save screenshots and assets."
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "MIT": {
+    "codereusescenarios": [
+      {
+        "scenarioid": "MITSCENARIO_01",
+        "name": "Reuse in Any Form",
+        "description": "Using MIT code in any project (open source, closed source, commercial, academic) in any way (copying, modifying, merging, distributing, selling).",
+        "infringement_pairs": [
+          {
+            "infringement": {
+              "infringementid": "MITINFRINGEMENT_01",
+              "name": "Failure to Include Copyright and License Notices",
+              "description": "Core infringement. Failure to include the original Copyright Notice and the MIT Permission Notice (full text) in distributed copies or substantial portions of the software.",
+              "threshold": 0.7,
+              "combination_rule": "WEIGHTED_SUM",
+              "evidences": [
+                {
+                  "evidenceid": "MITEVIDENCE_01",
+                  "name": "Missing Copyright or License File/Declaration",
+                  "tool": "check_license_file",
+                  "expected_result": "missing_mit_license",
+                  "confidence": 0.90,
+                  "weight": 1.0,
+                  "required": true,
+                  "check_method": "Check the project's release package or source code for files or inline declarations containing 'Copyright (c)' info and the MIT license text.",
+                  "tool_hint": "Full-text search for 'Copyright (c)' and 'Permission is hereby granted'."
+                }
+              ]
+            }
+          },
+          {
+            "infringement": {
+              "infringementid": "MITINFRINGEMENT_02",
+              "name": "Failure to Retain Disclaimer",
+              "description": "Removing or failing to pass on the disclaimer of warranty (the ALL CAPS section) in the MIT license during distribution.",
+              "threshold": 0.6,
+              "combination_rule": "WEIGHTED_SUM",
+              "evidences": [
+                {
+                  "evidenceid": "MITEVIDENCE_02",
+                  "name": "Missing Disclaimer Paragraph",
+                  "tool": "check_license_text",
+                  "expected_result": "missing_disclaimer",
+                  "confidence": 0.70,
+                  "weight": 1.0,
+                  "required": false,
+                  "check_method": "Verify if the LICENSE text in the distribution/source contains the 'THE SOFTWARE IS PROVIDED \"AS IS\"...' paragraph.",
+                  "tool_hint": "diff the original LICENSE with the distributed LICENSE; check files in npm/pypi packages."
+                }
+              ]
+            }
+          },
+          {
+            "infringement": {
+              "infringementid": "MITINFRINGEMENT_03",
+              "name": "Binary Distribution Lacks License",
+              "description": "Retaining the license only in the source code, but the released binary package/image does not contain the LICENSE or equivalent declaration.",
+              "threshold": 0.7,
+              "combination_rule": "WEIGHTED_SUM",
+              "evidences": [
+                {
+                  "evidenceid": "MITEVIDENCE_03",
+                  "name": "No LICENSE in Binary Package",
+                  "tool": "check_binary_package",
+                  "expected_result": "missing_license_in_binary",
+                  "confidence": 0.75,
+                  "weight": 1.0,
+                  "required": true,
+                  "check_method": "Check the installation directory or root of the compressed package for a LICENSE or third-party license list.",
+                  "tool_hint": "Extract the release package; run 'find . -name \"LICENSE\"'."
+                }
+              ]
+            }
+          },
+          {
+            "infringement": {
+              "infringementid": "MITINFRINGEMENT_04",
+              "name": "Altering or Removing Original Author Attribution",
+              "description": "Deleting original author names or years, or replacing them with other authors, effectively stripping the original copyright notice.",
+              "threshold": 0.8,
+              "combination_rule": "WEIGHTED_SUM",
+              "evidences": [
+                {
+                  "evidenceid": "MITEVIDENCE_04",
+                  "name": "Copyright Header Replaced/Altered",
+                  "tool": "check_source_file_headers",
+                  "expected_result": "copyright_altered",
+                  "confidence": 0.80,
+                  "weight": 1.0,
+                  "required": true,
+                  "check_method": "Compare upstream file header copyright info with the distributed version; check if the author field in the LICENSE has been deleted or altered.",
+                  "tool_hint": "grep original author name; diff file header comments."
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

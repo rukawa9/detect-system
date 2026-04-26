@@ -1,0 +1,41 @@
+# 环境变量和密钥
+.env
+*.key
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# 数据文件（太大，不适合git）
+database.json
+clone_database/
+
+# LLM 生成的规则缓存（可重新生成）
+innovation/rules_generated_*.json
+innovation/rules_llm_generated_*.json
+innovation/rules_converted_*.json
+innovation/temp_rules_*.json
+
+# 输出报告
+innovation/output/
+output/
+
+# ScanCode 缓存
+scancode_results.json
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Claude Code
+.claude/
+
+# 其他
+.zread/
+*.egg-info/
+dist/
+build/

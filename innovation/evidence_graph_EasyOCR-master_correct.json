@@ -1,0 +1,45 @@
+{
+  "nodes": [
+    {
+      "id": "infr_0",
+      "type": "infringement",
+      "label": "依赖库未声明许可证",
+      "status": "insufficient",
+      "confidence": 0.0,
+      "severity": "unknown"
+    },
+    {
+      "id": "infr_1",
+      "type": "infringement",
+      "label": "专利诉讼导致许可证终止",
+      "status": "insufficient",
+      "confidence": 0.0,
+      "severity": "unknown"
+    },
+    {
+      "id": "infr_2",
+      "type": "infringement",
+      "label": "未附带许可证副本",
+      "status": "insufficient",
+      "confidence": 0.0,
+      "severity": "unknown"
+    },
+    {
+      "id": "infr_3",
+      "type": "infringement",
+      "label": "未保留版权声明",
+      "status": "insufficient",
+      "confidence": 0.0,
+      "severity": "unknown"
+    },
+    {
+      "id": "infr_4",
+      "type": "infringement",
+      "label": "未保留NOTICE文件",
+      "status": "insufficient",
+      "confidence": 0.0,
+      "severity": "unknown"
+    }
+  ],
+  "edges": []
+}

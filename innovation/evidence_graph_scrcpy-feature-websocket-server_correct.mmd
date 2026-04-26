@@ -1,0 +1,10 @@
+graph TD
+  infr_0[[OK] 未附带许可证副本\n置信度: 1.00]
+  evid_1["LICENSE文件缺失\n1.00"]
+  infr_2[[OK] 未保留版权声明\n置信度: 0.80]
+  evid_3["源文件缺少版权声明\n0.80"]
+  infr_4[[OK] 未保留NOTICE文件\n置信度: 0.70]
+  evid_5["NOTICE文件缺失\n0.70"]
+  evid_1 -->|conf: 1.0| infr_0
+  evid_3 -->|conf: 0.8| infr_2
+  evid_5 -->|conf: 0.7| infr_4

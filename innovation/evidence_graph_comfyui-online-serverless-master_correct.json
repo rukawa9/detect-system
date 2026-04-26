@@ -1,0 +1,58 @@
+{
+  "nodes": [
+    {
+      "id": "infr_0",
+      "type": "infringement",
+      "label": "未保留版权声明",
+      "status": "confirmed",
+      "confidence": 0.7142857142857143,
+      "severity": "medium"
+    },
+    {
+      "id": "evid_1",
+      "type": "evidence",
+      "label": "LICENSE文件缺失或未包含许可证声明",
+      "confidence": 0.8,
+      "value": "{\"license_type\": \"GPL-3.0-only\", \"license_file\": \""
+    },
+    {
+      "id": "evid_2",
+      "type": "evidence",
+      "label": "源文件缺少版权声明",
+      "confidence": 0.6,
+      "value": "{\"total_files\": 478, \"files_with_copyrights\": 31, "
+    },
+    {
+      "id": "infr_3",
+      "type": "infringement",
+      "label": "未提供许可证副本",
+      "status": "confirmed",
+      "confidence": 1.0,
+      "severity": "high"
+    },
+    {
+      "id": "evid_4",
+      "type": "evidence",
+      "label": "缺少许可证副本",
+      "confidence": 1.0,
+      "value": "{\"license_type\": \"GPL-3.0-only\", \"license_file\": \""
+    }
+  ],
+  "edges": [
+    {
+      "from": "evid_1",
+      "to": "infr_0",
+      "label": "conf: 0.8"
+    },
+    {
+      "from": "evid_2",
+      "to": "infr_0",
+      "label": "conf: 0.6"
+    },
+    {
+      "from": "evid_4",
+      "to": "infr_3",
+      "label": "conf: 1.0"
+    }
+  ]
+}
